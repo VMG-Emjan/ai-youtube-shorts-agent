@@ -1,0 +1,6 @@
+interface:
+  display_name: "YouTube Shorts Publisher"
+  short_description: "Shorts videosunu denetler ve yayına hazırlar"
+  default_prompt: "Use $youtube-shorts-publisher to audit the selected MP4 and prepare its YouTube Studio upload."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "channel": {
+    "name": "Your Channel",
+    "id": "UCxxxxxxxxxxxxxxxxxxxxxx",
+    "url": "https://www.youtube.com/@your-channel"
+  },
+  "defaults": {
+    "language": "en",
+    "category": "Pets & Animals",
+    "made_for_kids": false,
+    "initial_visibility": "private",
+    "max_hashtags": 4,
+    "recommended_tag_count": 10
+  },
+  "safety": {
+    "require_action_time_publication_confirmation": true,
+    "block_duplicate_sha256": true,
+    "unknown_source_is_blocker": true
+  }
+}
+
