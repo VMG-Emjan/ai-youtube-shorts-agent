@@ -1,28 +1,28 @@
 # Short Agent
 
-Yerel MP4 dosyasını denetleyen, YouTube Shorts metadata'sını hazırlayan ve açık YouTube Studio oturumunda onay kapılı yükleme yapan Codex Desktop agent paketidir.
+A Codex Desktop agent package that checks a local MP4 file, prepares YouTube Shorts metadata and performs an approval-gated upload in an open YouTube Studio session.
 
-## Kullanım
+## Usage
 
-### En kolay yöntem
+### Easiest method
 
-1. Yayınlanacak `output.mp4` dosyasını `BASLAT.cmd` dosyasının üzerine sürükleyip bırakın.
-2. Ön kontrol raporu hazırlanır ve Codex Desktop bu klasörde açılır.
-3. Codex'te yeni görev açıp `başlat` yazın. Başlangıç metni panoya da kopyalanır; doğrudan `Ctrl+V` kullanabilirsiniz.
-4. Agent videoyu gizli yükler, metadata'yı doldurur ve YouTube kontrollerini bekler.
-5. Son herkese açık yayın öncesinde sizden yeniden onay ister.
+1. Drag the `output.mp4` file you want to publish and drop it onto the `BASLAT.cmd` file.
+2. A pre-check report is prepared and Codex Desktop opens in this folder.
+3. Open a new task in Codex and type `başlat` ("start"). The starter text is also copied to the clipboard, so you can simply press `Ctrl+V`.
+4. The agent uploads the video as private, fills in the metadata and waits for YouTube's checks.
+5. Before the final public release, it asks you for approval again.
 
-`BASLAT.cmd` dosyasına çift tıklarsanız MP4 veya video klasörü yolunu sorar. Her yeni videoda güncel dosyayı sürükleyebilirsiniz; dizinler sabit değildir ve companion dosyaları seçilen MP4'ün yanında aranır. Önceki iş yolu artık yoksa agent tüm diski taramaz, yeni mutlak yolu ister.
+If you double-click `BASLAT.cmd`, it asks for the path to the MP4 or the video folder. You can drag in the current file for each new video; directories are not fixed, and companion files are looked up next to the selected MP4. If the previous job path no longer exists, the agent does not scan the whole disk; it asks for the new absolute path.
 
-Başlatıcı npm içindeki `codex app` komutunu kullanmaz. Kurulu Windows uygulamasının kayıtlı `codex:` protokolünü çağırarak agent klasöründe yeni görev açar ve iş metnini aktarır; bu nedenle Microsoft Store kurulum sayfasına yönlendirme yapmaz.
+The launcher does not use the `codex app` command from npm. It invokes the registered `codex:` protocol of the installed Windows app to open a new task in the agent folder and pass in the job text; therefore it does not redirect to the Microsoft Store install page.
 
-Uygulama açıldığında görev metni hazır gelir. İşlemi başlatmak için yalnızca **Gönder** düğmesine basın; launcher YouTube'daki son **Yayınla** onayını otomatik vermez.
+When the app opens, the task text is ready. To start, just press the **Send** button; the launcher never gives the final **Publish** approval on YouTube automatically.
 
-## Yalnız denetim
+## Check only
 
-MP4'ü `DENETLE.cmd` üzerine sürükleyin veya dosyaya çift tıklayıp yolu girin. Codex açılmadan JSON/Markdown raporu `outputs/` içine yazılır.
+Drag the MP4 onto `DENETLE.cmd`, or double-click the file and enter the path. The JSON/Markdown report is written to `outputs/` without opening Codex.
 
-## Denetlenen dosyalar
+## Checked files
 
 - `output.mp4`
 - `build.json`
@@ -30,10 +30,10 @@ MP4'ü `DENETLE.cmd` üzerine sürükleyin veya dosyaya çift tıklayıp yolu gi
 - `captions_top.ass`
 - `edit_score.md`
 
-## Güvenlik
+## Security
 
-- Bu klasörde parola, çerez, OAuth anahtarı veya API anahtarı tutulmaz.
-- Video ilk olarak gizli yüklenir.
-- Bilinmeyen kaynaklar, eksik countdown veya boş kalite formu açıkça raporlanır.
-- `data/publish-history.json` mükerrer yükleme korumasıdır; eksik veya bozuksa yükleme durur.
-- Son `Yayınla` tıklaması kullanıcı onayı olmadan yapılmaz.
+- No passwords, cookies, OAuth keys or API keys are stored in this folder.
+- The video is always uploaded as private first.
+- Unknown sources, a missing countdown or an empty quality form are reported explicitly.
+- `data/publish-history.json` is the duplicate-upload guard; if it is missing or corrupted, the upload stops.
+- The final `Yayınla` (Publish) click is never made without user approval.
