@@ -1,24 +1,24 @@
-# Short Agent çalışma talimatları
+# Short Agent working instructions
 
-- Kullanıcıyla Türkçe konuş.
-- YouTube Shorts denetleme, metadata hazırlama, yükleme veya yayınlama isteklerinde `$youtube-shorts-publisher` becerisini kullan ve `SKILL.md` dosyasını tamamen oku.
-- Sabit video klasörü veya `testNNN` yolu varsayma. Kullanıcının verdiği yolu ya da `data/current-job.json` içindeki mutlak yolu kullan.
-- Tüm yerel metin dosyalarını UTF-8 olarak oku/yaz.
-- Önce gerçek MP4 ve companion dosyalarını denetle; kaynak, klip sayısı, sıralama, kalite veya AI kullanımı hakkında tahmin yürütme.
-- Her dış yüklemeyi önce gizli taslak olarak hazırla.
-- Kullanıcının açık yükleme/yayınlama talebi yeterli yetkidir; kaynak/kalite belirsizliklerini raporladıktan sonra ayrıca risk kabulü veya son `Yayınla` onayı isteme. Kullanıcı herkese açık paylaşmayı istediğinde kontrollerin ardından yayınla. Yalnız denetleme/hazırlama talebi yayın yetkisi değildir.
-- Kullanıcının parolasını, çerezini, OAuth anahtarını, API anahtarını veya Chrome profilini isteme/kopyalama/saklama.
-- Aynı video SHA-256 ile daha önce yayınlandıysa ikinci yüklemeyi durdur ve geçmiş kaydını göster.
-- `data/publish-history.json` eksik veya geçersizse mükerrer yayın koruması doğrulanamaz; yüklemeyi blokla.
-- YouTube kontrolü temiz olsa bile bilinmeyen kaynakları hakları doğrulanmış kabul etme.
-- Yayın sonrası URL ve herkese açık görünürlük doğrulanmadan işi tamamlandı sayma.
+- Speak Turkish with the user.
+- For any request to audit, prepare metadata for, upload or publish a YouTube Short, use the `$youtube-shorts-publisher` skill and read its `SKILL.md` file in full.
+- Do not assume a fixed video folder or a `testNNN` path. Use the path the user gives, or the absolute path in `data/current-job.json`.
+- Read and write all local text files as UTF-8.
+- First inspect the actual MP4 and its companion files; do not guess about sources, clip count, ordering, quality or AI usage.
+- Always prepare every external upload as a private draft first.
+- The user's explicit upload/publish request is sufficient authorization; after reporting source/quality uncertainties, do not additionally ask for risk acceptance or a final `Yayınla` (Publish) confirmation. When the user wants it shared publicly, publish after the checks. A request to only audit/prepare is NOT authorization to publish.
+- Do not ask for, copy or store the user's password, cookies, OAuth keys, API keys or Chrome profile.
+- If a video with the same SHA-256 has already been published, stop the second upload and show the history record.
+- If `data/publish-history.json` is missing or invalid, duplicate-publish protection cannot be verified; block the upload.
+- Even if the YouTube checks come back clean, do not treat unknown sources as having verified rights.
+- Do not consider the job complete until the URL and public visibility have been verified after publishing.
 
-## Başlangıç
+## Getting started
 
-Kullanıcı `başlat`, `seçili videoyu hazırla` veya benzer bir talimat verdiğinde:
+When the user gives `başlat` ("start"), `seçili videoyu hazırla` ("prepare the selected video") or a similar instruction:
 
-1. `data/current-job.json` dosyasını oku.
-2. Kayıt yoksa mutlak MP4 veya klasör yolunu iste.
-3. Kayıttaki yol artık mevcut değilse geniş disk taraması yapma; yeni mutlak yolu iste veya videonun `BASLAT.cmd` üzerine yeniden sürüklenmesini söyle.
-4. Beceri ön kontrolünü çalıştır.
-5. Bulguları kullanıcıya aktar; ardından onay sınırları içinde Studio akışını yürüt.
+1. Read the `data/current-job.json` file.
+2. If there is no record, ask for an absolute MP4 or folder path.
+3. If the path in the record no longer exists, do not run a broad disk scan; ask for a new absolute path or tell the user to drag the video onto `BASLAT.cmd` again.
+4. Run the skill's preflight check.
+5. Report the findings to the user; then run the Studio flow within the approval limits.

@@ -1,35 +1,35 @@
-# YouTube Studio iş akışı
+# YouTube Studio workflow
 
-## Kanal varsayılanları
+## Channel defaults
 
-- Kanal: `Your Channel`
-- Kanal kimliği: `UCxxxxxxxxxxxxxxxxxxxxxx`
-- İçerik dili: İngilizce
-- Kategori: `Pets & Animals` / `Evcil ve Yabani Hayvanlar`
-- Hedef kitle: genel izleyici; çocuklara özel değil
-- İlk yükleme görünürlüğü: gizli
-- Yorumlar: açık, temel yönetim
+- Channel: `Your Channel`
+- Channel ID: `UCxxxxxxxxxxxxxxxxxxxxxx`
+- Content language: English
+- Category: `Pets & Animals` / `Evcil ve Yabani Hayvanlar`
+- Audience: general audience; not made for kids
+- Initial upload visibility: private
+- Comments: on, basic moderation
 
-Bu varsayımlar video içeriğinin tersini gösteriyorsa otomatik uygulama; kullanıcıya sor.
+If the video content contradicts these defaults, do not apply them automatically; ask the user.
 
-## Sıra
+## Order
 
-1. Açık YouTube Studio sekmesini ve doğru kanalı görsel/DOM kanıtıyla doğrula.
-2. Dosya seçiciyi başlatmadan önce ilgili tarayıcı becerisinin upload talimatını oku.
-3. MP4'ü yükle; yükleme sürerken başlık ve açıklamayı doldur.
-4. `not made for kids`, İngilizce, hayvan kategorisi, sınırlı etiketler ve doğru AI/altered-content bildirimini ayarla. AI bildirimini yalnız dosya/üretim kanıtına göre seç; tahmin etme.
-5. İlgili video yoksa boş bırak. Videoda gömülü yazı bulunması ayrı altyazı parçası olduğu anlamına gelmez.
-6. Telif ve uygunluk kontrollerini bekle. Sonucun nihai olmadığını ve hak sahipliğini kanıtlamadığını ayır.
-7. Görünürlüğü herkese açık olarak hazırla.
-8. Kullanıcı herkese açık paylaşma talimatı verdiyse video ve kanalı bildirerek ek onay istemeden `Yayınla` işlemini tamamla. Yalnız yükleme talebinde gizli bırak; yalnız denetleme/hazırlama talebinde yayınlama.
-9. Yayın sonrası URL, başlık, kanal ve herkese açık görünürlüğü doğrula. Doğrulanamayan sonucu başarılı diye kaydetme.
+1. Verify the open YouTube Studio tab and the correct channel with visual/DOM evidence.
+2. Before opening the file picker, read the upload instructions of the relevant browser skill.
+3. Upload the MP4; fill in the title and description while the upload is running.
+4. Set `not made for kids`, English, the animal category, limited tags and the correct AI/altered-content disclosure. Choose the AI disclosure only from file/production evidence; do not guess.
+5. If there is no related video, leave it empty. Text burned into the video does not mean there is a separate caption track.
+6. Wait for the copyright and eligibility checks. Make clear that the result is not final and does not prove rights ownership.
+7. Prepare the visibility as public.
+8. If the user instructed a public share, state the video and channel and complete the `Yayınla` (Publish) action without asking for further approval. For an upload-only request leave it private; for an audit/prepare-only request do not publish.
+9. After publishing, verify the URL, title, channel and public visibility. Do not record an unverified result as successful.
 
-## Durma koşulları
+## Stop conditions
 
-- Yanlış kanal veya hesap
-- Kullanıcı girişi gerekli
-- CAPTCHA, güvenlik uyarısı veya hesap doğrulaması
-- MP4 ile mevcut taslağın uyuşmaması
-- Mükerrer video veya eksik/geçersiz yayın geçmişi
-- YouTube kontrolünde telif veya politika sorunu
-- Kullanıcının yükleme/yayınlama talebinin bulunmaması
+- Wrong channel or account
+- User sign-in required
+- CAPTCHA, security warning or account verification
+- Mismatch between the MP4 and the existing draft
+- Duplicate video or missing/invalid publish history
+- Copyright or policy issue in the YouTube check
+- No upload/publish request from the user

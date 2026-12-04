@@ -1,63 +1,63 @@
 ---
 name: youtube-shorts-publisher
-description: Yerel bir MP4 dosyasını ve yanındaki üretim kayıtlarını denetleyip YouTube Shorts için İngilizce metadata hazırlamak, açık YouTube Studio oturumunda yükleme ve kullanıcının talep ettiği yayın akışını yürütmek için kullanılır. Video kurgulamak veya kaynak haklarını varsaymak için kullanılmaz.
+description: Used to audit a local MP4 file and the production records next to it, prepare English metadata for YouTube Shorts, and run the upload and the user-requested publishing flow in an open YouTube Studio session. Not used for editing video or for assuming source rights.
 ---
 
 # YouTube Shorts Publisher
 
-Bu beceri, kullanıcı bir Short videosunu denetlemek, yüklemek, metadata hazırlamak veya yayınlamak istediğinde çalışır.
+This skill runs when the user wants to audit, upload, prepare metadata for, or publish a Short video.
 
-## Girdi çözümleme
+## Input resolution
 
-1. Kullanıcının verdiği MP4 veya klasör yolu her zaman birincil kaynaktır.
-2. Açık bir yol verilmemişse proje kökündeki `data/current-job.json` dosyasını oku.
-3. Yol değişebilir; video kökünü, `testNNN` adını veya sürücü yapısını kodda varsayma.
-4. MP4'ün bulunduğu klasörde `build.json`, `attribution.txt`, `captions_top.ass` ve `edit_score.md` dosyalarını ara.
-5. `current-job.json` içindeki yol artık yoksa geniş disk taraması yapma. Kullanıcıdan yeni mutlak MP4/klasör yolunu iste veya MP4'ü `BASLAT.cmd` üzerine yeniden sürüklemesini söyle.
-6. `output mp4` klasöründeki `1.mp4`, `2.mp4` gibi numaralı dosyalar geçerli tekil girdilerdir. Yan dosyalar yoksa bunu uygulama başlatma hatası sayma; ön kontrolde adlandırılmış kaynak/kalite blokları olarak raporla.
+1. The MP4 or folder path the user gives is always the primary source.
+2. If no explicit path is given, read `data/current-job.json` in the project root.
+3. The path may change; do not hard-code assumptions about the video root, the `testNNN` name or the drive layout.
+4. In the folder containing the MP4, look for the `build.json`, `attribution.txt`, `captions_top.ass` and `edit_score.md` files.
+5. If the path in `current-job.json` no longer exists, do not run a broad disk scan. Ask the user for a new absolute MP4/folder path, or tell them to drag the MP4 onto `BASLAT.cmd` again.
+6. Numbered files such as `1.mp4`, `2.mp4` in the `output mp4` folder are valid single inputs. If companion files are missing, do not treat that as an application start-up error; report it in the preflight as named source/quality blocks.
 
-## Zorunlu ön kontrol
+## Mandatory preflight
 
-Proje kökünden çalıştır:
+Run from the project root:
 
 ```powershell
 python .agents/skills/youtube-shorts-publisher/scripts/preflight.py "<MP4-veya-klasör-yolu>" --write-current-job
 ```
 
-JSON ve Markdown raporunu oku. `BLOCK` bulgularını kullanıcıdan gizleme.
+Read the JSON and Markdown report. Do not hide `BLOCK` findings from the user.
 
-- Kaynak veya müzik hakkı bilinmiyorsa bunu YouTube telif kontrolüyle temizlenmiş sayma.
-- Başlıkta vaat edilen liste sayısı, gerçek klip/rank kümesi veya final açıklaması eksikse içerik vaadi hatalıdır.
-- Kalite formu boşsa insan kalite kapısı geçilmiş sayılmaz.
-- Aynı SHA-256 daha önce yayınlandıysa yanlışlıkla ikinci kez yükleme yapma.
-- `data/publish-history.json` eksik, bozuk ya da beklenmeyen yapıdaysa mükerrer yayın koruması doğrulanamaz; dosyayı sessizce boş kabul etme ve yüklemeyi blokla.
+- If the source or music rights are unknown, do not treat them as cleared by YouTube's copyright check.
+- If the list count promised in the title, the actual clip/rank set, or the final reveal is missing, the content promise is wrong.
+- If the quality form is empty, the human quality gate has not been passed.
+- If the same SHA-256 has already been published, do not accidentally upload it a second time.
+- If `data/publish-history.json` is missing, corrupt or has an unexpected structure, duplicate-publish protection cannot be verified; do not silently treat the file as empty, and block the upload.
 
-Kullanıcının açık yükleme/yayınlama talebi yeterli yetkidir; ayrıca risk kabulü veya eylem-anı yayın onayı isteme. Eksik üretim, atıf, altyazı ve kalite kayıtlarını ve bunlardan doğan belirsizlikleri raporla; bunlar için ek onay beklemeden talep edilen akışa devam et. Raporun BLOCK durumunu veya doğrulanmamış hak/kalite durumunu geçmiş gibi gösterme. Mükerrer video, geçersiz yayın geçmişi, yanlış kanal, dosya uyuşmazlığı ve YouTube telif/politika sorunları durma nedenidir. Yalnız denetleme/hazırlama talebi yayın yetkisi değildir.
+The user's explicit upload/publish request is sufficient authorization; do not additionally ask for risk acceptance or a point-of-action publish confirmation. Report missing production, attribution, caption and quality records and the uncertainties they cause; continue with the requested flow without waiting for extra approval for these. Do not present the report's BLOCK status or unverified rights/quality status as if it had passed. A duplicate video, invalid publish history, wrong channel, file mismatch, and YouTube copyright/policy issues are reasons to stop. A request to only audit/prepare is NOT authorization to publish.
 
 ## Metadata
 
-Metadata üretmeden önce videoyu, raporu ve temas sayfasını gerçekten incele. Ayrıntılı kararlar için [YouTube politika notlarını](references/youtube-policy.md) oku.
+Before generating metadata, actually examine the video, the report and the contact sheet. For detailed decisions, read the [YouTube policy notes](references/youtube-policy.md).
 
-- Başlık ve ilk açıklama satırları İngilizce, doğal ve videoyla birebir uyumlu olsun.
-- Videoda olmayan sayı, hayvan, olay, tepki veya final vaat etme.
-- Açıklamada doğrulanmamış kredi ya da sahiplik iddiası kullanma.
-- En fazla 3-4 alakalı hashtag ve yaklaşık 6-12 dar kapsamlı etiket kullan; anahtar kelime doldurma yapma.
-- Your Channel varsayılanları: dil İngilizce, kategori `Pets & Animals`, genel izleyici ve çocuklara özel değil. Yine de her videonun içeriğini ayrı doğrula.
+- The title and first description lines must be in English, natural, and match the video exactly.
+- Do not promise any number, animal, event, reaction or final reveal that is not in the video.
+- Do not use unverified credit or ownership claims in the description.
+- Use at most 3-4 relevant hashtags and roughly 6-12 narrowly scoped tags; do not keyword-stuff.
+- Your Channel defaults: language English, category `Pets & Animals`, general audience and not made for kids. Still verify each video's content individually.
 
-## YouTube Studio akışı
+## YouTube Studio flow
 
-Tarayıcı işlemleri gerektiğinde mevcut Chrome/YouTube Studio oturumunu kullan ve o oturuma uygun tarayıcı kontrol becerisini tamamen oku. Çerez, parola, OAuth anahtarı veya Chrome profili kopyalama.
+When browser actions are needed, use the existing Chrome/YouTube Studio session and read the browser-control skill appropriate for that session in full. Do not copy cookies, passwords, OAuth keys or the Chrome profile.
 
-1. Doğru kanalın `Your Channel` ve kanal kimliğinin `UCxxxxxxxxxxxxxxxxxxxxxx` olduğunu görünür arayüzden doğrula.
-2. Videoyu önce gizli yükle.
-3. Başlık, açıklama, kitle, dil, kategori, sınırlı etiketler ve gerekli içerik bildirimlerini doldur.
-4. YouTube kontrollerinin tamamlanmasını bekle ve sonucu kullanıcıya bildir.
-5. Kullanıcı herkese açık yayın istediğinde hangi video ve kanalda yayın yapılacağını bildir ve ek onay istemeden herkese açık görünürlüğü uygula. Yalnız yükleme istendiyse gizli bırak.
-6. Yayın sonrası video URL'sini, görünürlüğü ve başlığı herkese açık sayfadan doğrula.
-7. Doğrulamadan sonra yerel geçmişi güncelle:
+1. Verify from the visible interface that the channel is the correct `Your Channel` and that its channel ID is `UCxxxxxxxxxxxxxxxxxxxxxx`.
+2. Upload the video as private first.
+3. Fill in the title, description, audience, language, category, limited tags and any required content disclosures.
+4. Wait for the YouTube checks to finish and report the result to the user.
+5. When the user wants a public release, state which video will be published on which channel and apply public visibility without asking for further approval. If only an upload was requested, leave it private.
+6. After publishing, verify the video URL, visibility and title from the public page.
+7. After verification, update the local history:
 
 ```powershell
 python .agents/skills/youtube-shorts-publisher/scripts/record_publish.py --url "<video-url>" --title "<başlık>" --visibility public
 ```
 
-Arayüz ayrıntıları ve durma koşulları için [Studio iş akışını](references/studio-workflow.md) oku.
+For interface details and stop conditions, read the [Studio workflow](references/studio-workflow.md).
