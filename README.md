@@ -1,5 +1,7 @@
 # Short Agent
 
+> 🇹🇷 **Türkçe sürüm:** Bu projenin Türkçe belgeli hâli [Releases → Türkçe sürüm](https://github.com/VMG-Emjan/ai-youtube-shorts-agent/releases/tag/turkce) altında. *(A Turkish-language edition is available under Releases.)*
+
 A Codex Desktop agent package that checks a local MP4 file, prepares YouTube Shorts metadata and performs an approval-gated upload in an open YouTube Studio session.
 
 ## Usage
