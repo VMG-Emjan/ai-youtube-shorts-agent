@@ -21,7 +21,7 @@ If the video content contradicts these defaults, do not apply them automatically
 5. If there is no related video, leave it empty. Text burned into the video does not mean there is a separate caption track.
 6. Wait for the copyright and eligibility checks. Make clear that the result is not final and does not prove rights ownership.
 7. Prepare the visibility as public.
-8. If the user instructed a public share, state the video and channel and complete the `Yayınla` (Publish) action without asking for further approval. For an upload-only request leave it private; for an audit/prepare-only request do not publish.
+8. If the user instructed a public share, state the video and channel and ask for confirmation; complete the `Yayınla` (Publish) action only after a clear yes. For an upload-only request leave it private; for an audit/prepare-only request do not publish.
 9. After publishing, verify the URL, title, channel and public visibility. Do not record an unverified result as successful.
 
 ## Stop conditions
