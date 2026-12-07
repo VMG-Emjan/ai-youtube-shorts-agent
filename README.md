@@ -43,13 +43,13 @@ companion files, prepares the metadata, uploads the video as private in your ope
 | Companion file checks | `build.json`, `attribution.txt`, `captions_top.ass`, `edit_score.md` |
 | Duplicate guard | `data/publish-history.json` stops a second upload of the same video |
 | Private first | Every upload starts private |
-| Approval gate | The final `Yayınla` (Publish) click always waits for you |
+| Approval gate | Before the final `Yayınla` (Publish) click the agent names the video and channel and waits for your yes; otherwise it stays private |
 
 ## Get started
 
 1. Drop `output.mp4` on `BASLAT.cmd` (or double-click it and enter the path).
 2. In the Codex task that opens, type `başlat` and press **Send**.
-3. Approve the final publish yourself.
+3. When the agent asks before the final publish, confirm it yourself (without a yes the video stays private).
 
 Only want the check? Drop the MP4 on `DENETLE.cmd`. Details: [Usage](docs/usage.md) · [Check only](docs/check-only.md).
 
