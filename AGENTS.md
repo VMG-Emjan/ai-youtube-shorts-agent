@@ -6,7 +6,7 @@
 - Read and write all local text files as UTF-8.
 - First inspect the actual MP4 and its companion files; do not guess about sources, clip count, ordering, quality or AI usage.
 - Always prepare every external upload as a private draft first.
-- The user's explicit upload/publish request is sufficient authorization; after reporting source/quality uncertainties, do not additionally ask for risk acceptance or a final `Yayınla` (Publish) confirmation. When the user wants it shared publicly, publish after the checks. A request to only audit/prepare is NOT authorization to publish.
+- The user's explicit upload/publish request authorizes the private upload; after reporting source/quality uncertainties, do not additionally ask for risk acceptance. The final `Yayınla` (Publish) click ALWAYS needs the user's confirmation at that moment: state which video goes public on which channel and wait for a clear yes. A request to only audit/prepare is NOT authorization to upload or publish.
 - Do not ask for, copy or store the user's password, cookies, OAuth keys, API keys or Chrome profile.
 - If a video with the same SHA-256 has already been published, stop the second upload and show the history record.
 - If `data/publish-history.json` is missing or invalid, duplicate-publish protection cannot be verified; block the upload.

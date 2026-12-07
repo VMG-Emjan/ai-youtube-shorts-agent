@@ -32,7 +32,7 @@ Read the JSON and Markdown report. Do not hide `BLOCK` findings from the user.
 - If the same SHA-256 has already been published, do not accidentally upload it a second time.
 - If `data/publish-history.json` is missing, corrupt or has an unexpected structure, duplicate-publish protection cannot be verified; do not silently treat the file as empty, and block the upload.
 
-The user's explicit upload/publish request is sufficient authorization; do not additionally ask for risk acceptance or a point-of-action publish confirmation. Report missing production, attribution, caption and quality records and the uncertainties they cause; continue with the requested flow without waiting for extra approval for these. Do not present the report's BLOCK status or unverified rights/quality status as if it had passed. A duplicate video, invalid publish history, wrong channel, file mismatch, and YouTube copyright/policy issues are reasons to stop. A request to only audit/prepare is NOT authorization to publish.
+The user's explicit upload/publish request authorizes the private upload; do not additionally ask for risk acceptance. The final public release ALWAYS needs a point-of-action confirmation from the user (step 5). Report missing production, attribution, caption and quality records and the uncertainties they cause; continue with the requested flow without waiting for extra approval for these. Do not present the report's BLOCK status or unverified rights/quality status as if it had passed. A duplicate video, invalid publish history, wrong channel, file mismatch, and YouTube copyright/policy issues are reasons to stop. A request to only audit/prepare is NOT authorization to publish.
 
 ## Metadata
 
@@ -52,7 +52,7 @@ When browser actions are needed, use the existing Chrome/YouTube Studio session 
 2. Upload the video as private first.
 3. Fill in the title, description, audience, language, category, limited tags and any required content disclosures.
 4. Wait for the YouTube checks to finish and report the result to the user.
-5. When the user wants a public release, state which video will be published on which channel and apply public visibility without asking for further approval. If only an upload was requested, leave it private.
+5. When the user wants a public release, state which video will be published on which channel and ask for confirmation; click `Yayınla` (Publish) only after a clear yes. If only an upload was requested, or the user does not confirm, leave it private.
 6. After publishing, verify the video URL, visibility and title from the public page.
 7. After verification, update the local history:
 
