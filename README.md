@@ -1,41 +1,97 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="Short Agent logo" width="120">
+
 # Short Agent
+
+**Check a YouTube Short on your PC, then publish it only with your approval.**
+
+A Codex Desktop agent package that checks a local MP4 file, prepares YouTube Shorts metadata and performs an approval-gated upload in an open YouTube Studio session.<br />
+Uploads start as private, and the final Publish click is never made without you.
+
+[![Python](https://img.shields.io/badge/scripts-Python-3776ab?style=flat-square&logo=python&logoColor=white)](.agents/skills/youtube-shorts-publisher/scripts/)
+[![Tests](https://img.shields.io/badge/tests-8%20passing-2ea44f?style=flat-square)](tests/)
+[![Approval gated](https://img.shields.io/badge/publish-approval%20gated-f4c430?style=flat-square)](docs/security.md)
+
+<sub>**English** · [Türkçe sürüm (Releases)](https://github.com/VMG-Emjan/ai-youtube-shorts-agent/releases/tag/turkce)</sub>
+
+<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="docs/security.md"><img alt="Security" src="https://img.shields.io/badge/Security-24292f?style=for-the-badge" height="40"></a> <a href="docs/checked-files.md"><img alt="Checked files" src="https://img.shields.io/badge/Checked%20files-24292f?style=for-the-badge" height="40"></a>
+
+<br />
+
+<img src="docs/assets/hero.svg" alt="An output.mp4 is dropped on BASLAT or DENETLE, the preflight checks the video and its companion files, the Codex agent fills metadata and uploads privately in YouTube Studio, and the final publish waits for your approval." width="1000" />
+
+<sub>Local checks first, a private upload second, your approval last.</sub>
+
+<img src="docs/assets/readme/screen-preflight.jpg" alt="Preflight output with status BLOCK: build.json, attribution.txt and edit_score.md are missing and the publish history is not valid." width="1000" />
+
+<sub>Real output of <code>preflight.py</code> on a 6-second color-bar test video made with ffmpeg: without companion files and publish history it blocks the upload. Nothing was uploaded.</sub>
+
+</div>
+
+## What Short Agent does
 
 > 🇹🇷 **Türkçe sürüm:** Bu projenin Türkçe belgeli hâli [Releases → Türkçe sürüm](https://github.com/VMG-Emjan/ai-youtube-shorts-agent/releases/tag/turkce) altında. *(A Turkish-language edition is available under Releases.)*
 
-A Codex Desktop agent package that checks a local MP4 file, prepares YouTube Shorts metadata and performs an approval-gated upload in an open YouTube Studio session.
+You finish a Short, drop the MP4 on a launcher, and the agent does the routine part: it checks the file and its
+companion files, prepares the metadata, uploads the video as private in your open YouTube Studio session and waits for YouTube's checks.
 
-## Usage
+| Feature | What it means for you |
+|---|---|
+| Drag-and-drop launcher | `BASLAT.cmd` runs the check and opens a Codex task in this folder |
+| Check-only mode | `DENETLE.cmd` writes a JSON/Markdown report without opening Codex |
+| Companion file checks | `build.json`, `attribution.txt`, `captions_top.ass`, `edit_score.md` |
+| Duplicate guard | `data/publish-history.json` stops a second upload of the same video |
+| Private first | Every upload starts private |
+| Approval gate | The final `Yayınla` (Publish) click always waits for you |
 
-### Easiest method
+## Get started
 
-1. Drag the `output.mp4` file you want to publish and drop it onto the `BASLAT.cmd` file.
-2. A pre-check report is prepared and Codex Desktop opens in this folder.
-3. Open a new task in Codex and type `başlat` ("start"). The starter text is also copied to the clipboard, so you can simply press `Ctrl+V`.
-4. The agent uploads the video as private, fills in the metadata and waits for YouTube's checks.
-5. Before the final public release, it asks you for approval again.
+1. Drop `output.mp4` on `BASLAT.cmd` (or double-click it and enter the path).
+2. In the Codex task that opens, type `başlat` and press **Send**.
+3. Approve the final publish yourself.
 
-If you double-click `BASLAT.cmd`, it asks for the path to the MP4 or the video folder. You can drag in the current file for each new video; directories are not fixed, and companion files are looked up next to the selected MP4. If the previous job path no longer exists, the agent does not scan the whole disk; it asks for the new absolute path.
+Only want the check? Drop the MP4 on `DENETLE.cmd`. Details: [Usage](docs/usage.md) · [Check only](docs/check-only.md).
 
-The launcher does not use the `codex app` command from npm. It invokes the registered `codex:` protocol of the installed Windows app to open a new task in the agent folder and pass in the job text; therefore it does not redirect to the Microsoft Store install page.
+## Showcases
 
-When the app opens, the task text is ready. To start, just press the **Send** button; the launcher never gives the final **Publish** approval on YouTube automatically.
+### 1. Pre-check a video
 
-## Check only
+<img src="docs/assets/readme/preflight.svg" alt="Card: what the preflight checks and how it reports." width="800" />
 
-Drag the MP4 onto `DENETLE.cmd`, or double-click the file and enter the path. The JSON/Markdown report is written to `outputs/` without opening Codex.
+<img src="docs/assets/readme/screen-preflight.jpg" alt="Preflight output: status BLOCK with four blockers and one warning." width="800" />
 
-## Checked files
+<sub>Real output of <code>preflight.py</code> on a generated color-bar MP4 with no companion files.</sub>
 
-- `output.mp4`
-- `build.json`
-- `attribution.txt`
-- `captions_top.ass`
-- `edit_score.md`
+### 2. Trust the safety rules
 
-## Security
+<img src="docs/assets/readme/tests.svg" alt="Card: the two test files and what the scripts guarantee." width="800" />
 
-- No passwords, cookies, OAuth keys or API keys are stored in this folder.
-- The video is always uploaded as private first.
-- Unknown sources, a missing countdown or an empty quality form are reported explicitly.
-- `data/publish-history.json` is the duplicate-upload guard; if it is missing or corrupted, the upload stops.
-- The final `Yayınla` (Publish) click is never made without user approval.
+<img src="docs/assets/readme/screen-tests.jpg" alt="pytest output: 8 passed." width="800" />
+
+<sub>Real output of <code>python -m pytest -q</code> in the repository.</sub>
+
+## How it works
+
+The launchers call `scripts/prepare_job.ps1`, which runs the preflight in `.agents/skills/youtube-shorts-publisher/scripts/`.
+The Codex skill in `.agents/skills/youtube-shorts-publisher/` then drives YouTube Studio, and `record_publish.py` records a verified publish in the local history.
+
+## Quality
+
+- `python -m pytest -q`: 8 passed (run while making this README).
+- The upload and publish steps were not run here: they need a real YouTube Studio session.
+
+## Known limitations
+
+- Windows only (`.cmd` launchers, PowerShell) and needs the Codex Desktop app.
+- Upload works through an open YouTube Studio session, not the YouTube API.
+- Without companion files and a publish history, the preflight blocks the upload by design.
+
+## Documentation
+
+| Page | What is in it |
+|---|---|
+| [Usage](docs/usage.md) | Launcher steps |
+| [Check only](docs/check-only.md) | Report without opening Codex |
+| [Checked files](docs/checked-files.md) | Companion files the preflight looks for |
+| [Security](docs/security.md) | What is never stored and never done automatically |
